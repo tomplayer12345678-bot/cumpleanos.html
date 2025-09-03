@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>🎉 Cumpleaños Watom 🎉</title>
+  <style>
+    body{
+      margin:0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background:#000;
+      color:#fff;
+      text-align:center;
+      overflow:hidden;
+    }
+    .hero{
+      position:relative;
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      padding:20px;
+      box-sizing:border-box;
+    }
+    h1{
+      font-size:2rem;
+      color:#ff4de3;
+      text-shadow:0 0 10px #ff4de3,0 0 20px #ff4de3,0 0 40px #ff4de3;
+      margin-bottom:20px;
+    }
+    p{
+      font-size:1.2rem;
+      color:#ffb3f5;
+      max-width:90%;
+      margin-bottom:20px;
+    }
+    .question{
+      font-size:1.3rem;
+      margin:20px 0;
+      color:#fff;
+      text-shadow:0 0 5px #ff4de3;
+    }
+    .buttons{
+      display:flex;
+      gap:20px;
+      margin-top:10px;
+      position:relative;
+      justify-content:center;
+    }
+    .btn{
+      padding:10px 20px;
+      font-size:1rem;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+      position:relative;
+    }
+    .btn-acepto{
+      background:#28a745;
+      color:white;
+      box-shadow:0 0 10px #28a745;
+    }
+    .btn-rechazo{
+      background:#dc3545;
+      color:white;
+      box-shadow:0 0 10px #dc3545;
+      position:relative;
+    }
+    .carta{
+      display:none;
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%) scale(0.5);
+      background:#111;
+      border:2px solid #ff4de3;
+      border-radius:12px;
+      padding:20px;
+      max-width:90%;
+      color:#ffb3f5;
+      text-align:left;
+      box-shadow:0 0 20px #ff4de3;
+      z-index:1000;
+      opacity:0;
+      transition:all 0.5s ease;
+    }
+    .carta.show{
+      display:block;
+      transform:translate(-50%,-50%) scale(1);
+      opacity:1;
+    }
+    .carta h2{
+      color:#ff4de3;
+      text-align:center;
+      margin-bottom:10px;
+    }
+    .close-btn{
+      background:#ff4de3;
+      color:#fff;
+      border:none;
+      padding:5px 10px;
+      border-radius:6px;
+      cursor:pointer;
+      margin-top:15px;
+      display:block;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .cascada{
+      position:absolute;
+      top:0;
+      width:2px;
+      height:100%;
+      background:linear-gradient(to bottom, transparent, #ff4de3, transparent);
+      animation: caer 3s linear infinite;
+      opacity:0.8;
+    }
+    @keyframes caer{
+      0%{transform:translateY(-100%);} 
+      100%{transform:translateY(100%);} 
+    }
+    .heart{
+      position:absolute;
+      font-size:48px;
+      color:#ff4de3;
+      animation: floatUp 3s linear forwards;
+      pointer-events:none;
+    }
+    @keyframes floatUp{
+      0%{transform:translateY(0) scale(1);opacity:1;}
+      100%{transform:translateY(-200px) scale(1.5);opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="hero" id="hero">
+    <h1>🎂 Feliz cumpleaños mi Watom 🎂</h1>
+    <p>Que este día sea precioso para ti, eres preciosa como persona Belén, te quiero mucho 💖</p>
+    <div class="question">¿Quieres ser mi amiga por siempre?</div>
+    <div class="buttons">
+      <button class="btn btn-acepto" id="btnAcepto">Acepto</button>
+      <button class="btn btn-rechazo" id="btnRechazo">Rechazo</button>
+    </div>
+  </div>
+
+  <div class="carta" id="carta">
+    <h2>💌 Para mi Watom 💌</h2>
+    <p>Watom, mira qué exótico jsjsjsjsjs, ya te he dicho todo lo que te quiero, pásalo súper. 21 vueltitas al sol, para mí seguirás siendo una wawita enojona jsjsjsj. Eres valiente, fuerte, carismática y con un gran corazón. Te deseo un lindo día 💖</p>
+    <audio id="birthdaySong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <button class="close-btn" id="closeCarta">Cerrar</button>
+  </div>
+
+  <script>
+    const hero = document.querySelector('#hero');
+    for(let i=0;i<25;i++){
+      const cas = document.createElement('div');
+      cas.className='cascada';
+      cas.style.left = Math.random()*100 + 'vw';
+      cas.style.animationDuration = (2+Math.random()*3)+'s';
+      hero.appendChild(cas);
+    }
+
+    hero.addEventListener('click', (e)=>{
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💗';
+      heart.style.left = (e.clientX || e.touches?.[0].clientX) - 24 + 'px';
+      heart.style.top = (e.clientY || e.touches?.[0].clientY) - 24 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(), 3000);
+    });
+
+    const btnRechazo = document.getElementById('btnRechazo');
+    btnRechazo.addEventListener('mouseover', ()=>{
+      const parent = btnRechazo.parentElement;
+      const rect = parent.getBoundingClientRect();
+      const x = Math.random() * (rect.width - btnRechazo.offsetWidth);
+      btnRechazo.style.position = 'relative';
+      btnRechazo.style.left = x + 'px';
+    });
+
+    const btnAcepto = document.getElementById('btnAcepto');
+    const carta = document.getElementById('carta');
+    const closeCarta = document.getElementById('closeCarta');
+    const birthdaySong = document.getElementById('birthdaySong');
+
+    btnAcepto.addEventListener('click', ()=>{
+      carta.classList.add('show');
+      birthdaySong.play();
+    });
+    closeCarta.addEventListener('click', ()=>{
+      carta.classList.remove('show');
+      birthdaySong.pause();
+      birthdaySong.currentTime = 0;
+      setTimeout(()=>{carta.style.display = 'none';}, 500);
+    });
+  </script>
+</body>
+</html>
